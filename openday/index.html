@@ -20,6 +20,7 @@ input{border:0;background:transparent;color:var(--ink);width:100%;min-width:0;ou
 .content{padding:clamp(24px,4vw,42px);align-self:center}.en{color:#147469;font-size:.92rem;font-weight:750;letter-spacing:.05em}h2{font-size:clamp(1.75rem,4vw,2.5rem);line-height:1.25;letter-spacing:-.04em}.content p{margin:12px 0 22px;color:#4b5972}
 .actions{display:flex;flex-wrap:wrap;gap:9px}.actions a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid #c5cfe2;border-radius:12px;text-decoration:none;font-weight:700}.actions a:first-child{background:var(--brand);color:#fff;border-color:var(--brand)}.actions a:hover{box-shadow:0 2px 7px #253f9a25}
 .empty{padding:16px 0}.empty button{margin-left:8px;border:0;background:none;color:var(--brand);text-decoration:underline;cursor:pointer}[hidden]{display:none!important}
+.card + .card{margin-top:18px}.park-art{background:linear-gradient(145deg,#e3f2ff,#dce4ff)}.park-art img{width:min(38%,135px);max-height:80%;object-fit:contain}
 @media(max-width:680px){.wrap{width:min(100% - 28px,520px)}.bar{min-height:60px}.brand{gap:9px}.brand small{padding-left:9px;font-size:.7rem}.hero{margin-top:25px}.card{grid-template-columns:1fr}.art{min-height:0;height:160px}.sub{width:auto;height:100%}.reef{width:28%}.full{padding:6px 10px;font-size:.82rem}}
 </style></head>
 <body>
@@ -27,16 +28,33 @@ input{border:0;background:transparent;color:var(--ink);width:100%;min-width:0;ou
 <main class="wrap">
 <section class="hero"><h1>開放日互動活動</h1>
 <label class="search"><span class="lens" aria-hidden="true"></span><input type="search" id="query" aria-label="搜尋活動" placeholder="搜尋活動"></label></section>
-<article class="card" id="aquarium">
+<article class="card" id="aquarium" data-keywords="水族館 水族馆 钓鱼 fishing tank album">
 <div class="art" aria-hidden="true"><img class="reef" src="https://openday-fishing-preview.jinnamcyber.workers.dev/reef.svg" alt=""><img class="sub" src="https://openday-fishing-preview.jinnamcyber.workers.dev/submarine.svg" alt=""></div>
 <div class="content"><div class="en" lang="en">Aquarium</div><h2>小小海洋館</h2><p>畫條魚，放佢入大魚缸，再用手機做魚竿，收集大家畫嘅魚仔。</p>
 <div class="actions"><a href="https://openday-fishing-preview.jinnamcyber.workers.dev/tank">開啟魚缸 <span aria-hidden="true">↗</span></a><a href="https://openday-fishing-preview.jinnamcyber.workers.dev/pad">畫魚同釣魚</a><a href="https://openday-fishing-preview.jinnamcyber.workers.dev/pad#album">我的圖鑑</a></div></div>
 </article>
+<article class="card" id="gamehub" data-keywords="gamehub arcade 遊戲大堂 游戏 合作挑戰 動作節奏 競速對戰 數學解謎">
+  <div class="art park-art" aria-hidden="true"><img src="https://openday-gamehub.pages.dev/art/elctp-logo-gold.png" alt=""></div>
+  <div class="content">
+    <div class="en" lang="en">Game Hub</div>
+    <h2>職中遊樂園</h2>
+    <p>撳地圖上嘅遊樂設施，同朋友合作闖關、鬥快，或者挑戰數學謎題。</p>
+    <div class="actions"><a href="https://openday-gamehub.pages.dev/">進入遊樂園 <span aria-hidden="true">↗</span></a></div>
+  </div>
+</article>
 <div id="empty" class="empty" role="status" hidden>搵唔到呢個活動。<button id="clear">清除搜尋</button></div></main>
 <script>
-const query=document.getElementById('query'), card=document.getElementById('aquarium'), empty=document.getElementById('empty');
-const terms=(card.textContent+' 水族館 水族馆 钓鱼 fishing tank album').toLowerCase();
-function filter(){const found=query.value.trim().toLowerCase().split(/\s+/).every(word=>terms.includes(word));card.hidden=!found;empty.hidden=found}
+const query = document.getElementById('query');
+const empty = document.getElementById('empty');
+const cards = Array.from(document.querySelectorAll('.card'));
+function filter() {
+  const words = query.value.trim().toLowerCase().split(/\s+/);
+  for (const card of cards) {
+    const terms = (card.textContent + ' ' + card.dataset.keywords).toLowerCase();
+    card.hidden = !words.every(word => terms.includes(word));
+  }
+  empty.hidden = cards.some(card => !card.hidden);
+}
 query.addEventListener('input',filter);document.getElementById('clear').onclick=()=>{query.value='';filter();query.focus()};
 const full=document.getElementById('full');if(document.fullscreenEnabled){full.hidden=false;full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{full.hidden=true}};document.addEventListener('fullscreenchange',()=>{full.textContent=document.fullscreenElement?'退出全螢幕':'全螢幕'})}
 </script></body></html>
