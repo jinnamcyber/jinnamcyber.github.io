@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#263e9b"><title>Open Day · 中葡職業技術學校開放日</title>
+<style>
+:root{color-scheme:light;--ink:#1b2850;--brand:#263e9b;--edge:#d9e0e8;font:17px/1.55 system-ui,-apple-system,"PingFang TC",sans-serif;color:var(--ink);background:#f6f7fa}
+*{box-sizing:border-box}body{margin:0}.wrap{width:min(1016px,calc(100% - 40px));margin:auto}
+header{background:var(--brand);color:#fff}.bar{display:flex;align-items:center;justify-content:space-between;min-height:70px;gap:16px}
+a{color:inherit}.brand{display:flex;align-items:center;gap:18px;text-decoration:none}.brand b{font-size:1.68rem;letter-spacing:-.055em}.brand b span{color:#ffd56a}
+.brand small{border-left:1px solid #97a5d5;padding-left:18px;font-weight:600}
+button,input{font:inherit}.full{color:white;background:transparent;border:1px solid #b4bfe8;border-radius:10px;padding:7px 15px;cursor:pointer}
+main{padding-bottom:48px}.hero{margin:35px 0 23px}h1,h2,p{margin:0}h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.18;letter-spacing:-.045em}
+.search{margin-top:20px;display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #afb9cd;border-radius:13px;padding:0 16px;max-width:450px;height:50px}
+.lens{height:16px;width:16px;border:2px solid #65718a;border-radius:50%;position:relative}.lens:after{content:"";position:absolute;width:8px;height:2px;background:#65718a;right:-6px;bottom:-3px;transform:rotate(45deg)}
+input{border:0;background:transparent;color:var(--ink);width:100%;min-width:0;outline:0}.search:focus-within,:focus-visible{outline:3px solid #e3a622;outline-offset:3px}
+.card{overflow:hidden;display:grid;grid-template-columns:minmax(240px,.85fr) 1.15fr;background:white;border:1px solid var(--edge);border-radius:24px;box-shadow:0 8px 30px #2139690b}
+.art{position:relative;isolation:isolate;overflow:hidden;min-height:250px;display:grid;place-items:center;background:radial-gradient(ellipse at 15% 0%,#f3ffdf,transparent 65%),linear-gradient(150deg,#a8e7da,#60b9cf)}
+.sub{width:86%;max-width:330px;z-index:1}.reef{width:43%;position:absolute;right:-4%;bottom:-5%;opacity:.68}
+.content{padding:clamp(24px,4vw,42px);align-self:center}.en{color:#147469;font-size:.92rem;font-weight:750;letter-spacing:.05em}h2{font-size:clamp(1.75rem,4vw,2.5rem);line-height:1.25;letter-spacing:-.04em}.content p{margin:12px 0 22px;color:#4b5972}
+.actions{display:flex;flex-wrap:wrap;gap:9px}.actions a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid #c5cfe2;border-radius:12px;text-decoration:none;font-weight:700}.actions a:first-child{background:var(--brand);color:#fff;border-color:var(--brand)}.actions a:hover{box-shadow:0 2px 7px #253f9a25}
+.empty{padding:16px 0}.empty button{margin-left:8px;border:0;background:none;color:var(--brand);text-decoration:underline;cursor:pointer}[hidden]{display:none!important}
+@media(max-width:680px){.wrap{width:min(100% - 28px,520px)}.bar{min-height:60px}.brand{gap:9px}.brand small{padding-left:9px;font-size:.7rem}.hero{margin-top:25px}.card{grid-template-columns:1fr}.art{min-height:0;height:160px}.sub{width:auto;height:100%}.reef{width:28%}.full{padding:6px 10px;font-size:.82rem}}
+</style></head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="/openday/"><b>Open Day<span>.</span></b><small>中葡職業技術學校</small></a><button class="full" id="full" hidden>全螢幕</button></div></header>
+<main class="wrap">
+<section class="hero"><h1>開放日互動活動</h1>
+<label class="search"><span class="lens" aria-hidden="true"></span><input type="search" id="query" aria-label="搜尋活動" placeholder="搜尋活動"></label></section>
+<article class="card" id="aquarium">
+<div class="art" aria-hidden="true"><img class="reef" src="https://openday-fishing-preview.jinnamcyber.workers.dev/reef.svg" alt=""><img class="sub" src="https://openday-fishing-preview.jinnamcyber.workers.dev/submarine.svg" alt=""></div>
+<div class="content"><div class="en" lang="en">Aquarium</div><h2>小小海洋館</h2><p>畫條魚，放佢入大魚缸，再用手機做魚竿，收集大家畫嘅魚仔。</p>
+<div class="actions"><a href="https://openday-fishing-preview.jinnamcyber.workers.dev/tank">開啟魚缸 <span aria-hidden="true">↗</span></a><a href="https://openday-fishing-preview.jinnamcyber.workers.dev/pad">畫魚同釣魚</a><a href="https://openday-fishing-preview.jinnamcyber.workers.dev/pad#album">我的圖鑑</a></div></div>
+</article>
+<div id="empty" class="empty" role="status" hidden>搵唔到呢個活動。<button id="clear">清除搜尋</button></div></main>
+<script>
+const query=document.getElementById('query'), card=document.getElementById('aquarium'), empty=document.getElementById('empty');
+const terms=(card.textContent+' 水族館 水族馆 钓鱼 fishing tank album').toLowerCase();
+function filter(){const found=query.value.trim().toLowerCase().split(/\s+/).every(word=>terms.includes(word));card.hidden=!found;empty.hidden=found}
+query.addEventListener('input',filter);document.getElementById('clear').onclick=()=>{query.value='';filter();query.focus()};
+const full=document.getElementById('full');if(document.fullscreenEnabled){full.hidden=false;full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{full.hidden=true}};document.addEventListener('fullscreenchange',()=>{full.textContent=document.fullscreenElement?'退出全螢幕':'全螢幕'})}
+</script></body></html>
