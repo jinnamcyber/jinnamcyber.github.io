@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="icon" href="data:,">
-<title>小四 TIMSS 教師共備會｜15:20–16:00</title>
+<title>小四 TIMSS 2027 工作會議｜教材、影片與平台</title>
 <style>
 :root{--ink:#112e50;--blue:#154bbd;--pale:#eaf3ff;--aqua:#73e1dc;--yellow:#ffd35f;--muted:#4b6179;--rule:#c4d5e6;--text:clamp(18px,min(1.8vw,3.1vh),32px);--r:clamp(14px,1.5vw,27px);font-family:"Avenir Next","PingFang TC","Microsoft JhengHei",sans-serif;font-size:var(--text);color:var(--ink);background:#f9fbff;line-height:1.5;font-synthesis:none}
 *{box-sizing:border-box}
@@ -117,10 +117,6 @@ input::placeholder{color:#617486;font-size:.9em;opacity:1}
 .bottom{display:flex;align-items:center;gap:2rem;padding-block:.65rem 1.07rem}
 nav{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.32rem}
 nav button{align-items:baseline;justify-content:flex-start;gap:.63em;position:relative;line-height:1.35;padding:.66em 0 .18em;font-size:.9rem;color:var(--muted)}
-nav button::before{content:"";position:absolute;inset:0 0 auto;height:.24em;border-radius:.4em;background:#ccdaeb}
-nav button[aria-current=step]{color:var(--blue)}
-nav button[aria-current=step]::before{background:var(--blue)}
-nav time{font-size:.87em;letter-spacing:.01em;font-variant-numeric:tabular-nums}
 .arrows{display:flex;gap:.51em;align-items:center}
 .arrows button{width:2.19rem;height:2.19rem;min-width:44px;border-radius:50%;border:1px solid #a7bbd4;background:white}
 .arrows #next{background:var(--blue);border-color:var(--blue);color:white}
@@ -153,9 +149,60 @@ h1{font-size:clamp(28px,8.5vw,46px);margin:.28em 0 .37em}h2{font-size:clamp(26px
 @media(max-width:350px){.reading .short{font-size:.73rem}#demoBox .smallTitle{font-size:.74rem}.reading td{padding-inline:.1em}#fields input::placeholder{font-size:.82rem}}
 @media(min-width:761px) and (max-aspect-ratio:13/10){.art>svg{max-height:none}.art figcaption{padding-bottom:1em}}
 @media(prefers-reduced-motion:no-preference){.fact[aria-pressed=true]::before{animation:circle .16s ease-out}@keyframes circle{from{opacity:.25;transform:scale(.94) rotate(-4deg)}}}
+.shortcuts,.miniLinks,.actions,.homeLinks,.filmLinks,.capline,.localBar{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.shortcuts{margin-left:auto;gap:1em}.shortcuts button,.miniLinks{font-size:.85rem;color:var(--blue)}
+a{color:var(--blue);text-decoration-thickness:.07em;text-underline-offset:.2em;cursor:pointer;line-height:1.4}
+a:focus-visible,video:focus-visible{outline:3px solid #ab4d00;outline-offset:4px}.textLink{display:inline-flex;gap:.18em;align-items:center;min-height:40px;color:var(--blue);font-size:.85rem;font-weight:640;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
+.top{padding-block:.55rem}.bottom{gap:1rem;padding:.47rem 0 .7rem;border-top:1px solid var(--rule)}
+main{padding-block:.85rem}nav{grid-template-columns:repeat(7,1fr);gap:.2em}nav button{align-items:center;justify-content:center;color:#425f78;line-height:1.3;border-radius:10px;font-size:.86rem;padding:.5em .08em;white-space:nowrap}
+nav button[aria-current=page],nav button[aria-current=page]:hover{color:white;background:#133e8c}
+nav button:hover{background:#e1efff}nav button::before{display:none}h1{font-size:clamp(32px,min(4.58vw,7.36vh),89px)}h2{margin-bottom:.52em}.capline{justify-content:space-between;gap:.4em}.capline h2{margin-bottom:0}.capline+h2{margin-top:.15em}.capline .hint,.hint{letter-spacing:.012em}.openingText{max-width:24em;font-size:1.06rem;color:#395673;line-height:1.64;margin-top:.7rem;text-wrap:pretty}
+.dateFacts{display:flex;gap:2.3em;margin:1.16em 0 1.18em}.dateFacts div{display:grid;position:relative;padding-left:.76em;gap:.04em}.dateFacts div::before{content:"";position:absolute;inset:.24em auto .18em 0;width:5px;background:#39b9b4;border-radius:6px}.dateFacts div+div::before{background:#f0bc2f}.dateFacts strong{font-size:1.2rem;font-weight:710;color:#093f9b;font-variant-numeric:tabular-nums}.dateFacts span{font-size:.88rem;color:#334e6b}
+.homeLinks{gap:.53em}.homeLinks button{padding:.67em .84em;font-size:.91rem}.art>svg{max-height:min(33vh,25vw)}.talkExample{color:white;align-self:center;font-size:.85em;min-height:44px;padding:.42em 0 .6em;margin-bottom:.35em}.art .talkExample:hover{color:#ffda71}.talkExample .icon{color:#ffdc63}
+.frameGrid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.frameCol{min-width:0;background:white;border-radius:var(--r);border:1px solid #c3d5ea;overflow:hidden;display:flex;flex-direction:column}
+.frameCol h3{display:flex;align-items:center;justify-content:space-between;font-size:1.34em;line-height:1.2;padding:.58em .8em;color:white;background:#1746a8}
+.frameCol.sci h3{background:#00675e}.frameCol h3 span{font-size:.61em;font-weight:550}.frameCol h3 b{font-size:1.32em;color:#ffdd79}
+.frRow{padding:.64em 1.1em .24em}.frRow h4{font-size:.82em;color:#405e7e;line-height:1.3;margin:0 0 .35em}
+.meter{display:flex;overflow:hidden;gap:.13em;border-radius:5px;height:.66em}.meter i,.legend span{--c:#184fb6}.meter i:nth-child(2),.legend span:nth-child(2){--c:#1eada7}.meter i:nth-child(3),.legend span:nth-child(3){--c:#f6bd30}
+.meter i{background:var(--c)}.legend{display:flex;align-items:center;justify-content:space-between;font-size:.87em;flex-wrap:wrap;gap:.12em .32em;margin-top:.3em}
+.legend span{display:flex;align-items:center;gap:.25em;white-space:nowrap}.legend span::before{content:"";background:var(--c);width:.56em;height:.56em;border-radius:50%}.legend b{font-variant-numeric:tabular-nums;font-size:1.05em}
+.eg{margin:.55em 1.16em .86em;padding-top:.64em;border-top:1px solid #d3dfed;color:#203c58;font-size:.91rem;line-height:1.53;text-wrap:pretty}.eg strong{font-size:.88em;color:var(--blue);display:block;margin-bottom:.1em}.sci .eg strong{color:#00675e}
+.source{font-size:.76em;margin-top:.8rem}.smallOnly{display:none}
+.shelves{display:grid;grid-template-columns:22% 1fr;gap:3.6%;align-items:start}.shelfTabs{display:grid;gap:.35em}.shelfTabs button{justify-content:flex-start;gap:.65em;color:#33506f;padding:.86em .82em;font-size:1rem;border-radius:13px}.shelfTabs button svg.chevron{margin-left:auto;width:.88em}
+.shelfTabs button[aria-pressed=true],.shelfTabs button[aria-pressed=true]:hover{background:#1246b3;color:white}.shelfTabs button:hover{background:#e4effb}
+.shelfBody{background:white;padding:.92em 1.23em .36em;border-radius:var(--r);border:1px solid var(--rule);min-width:0}
+.shelf h3{font-size:1.19em}.shelf .short{margin:.12em 0 .67em}.shelf ul{padding:0;list-style:none}.shelf li{display:flex;align-items:center;justify-content:space-between;gap:.48em;border-top:1px solid #ccdae8;padding:.54em 0}.shelf li strong{font-size:.98em}.shelf li p{font-size:.79em;color:var(--muted)}
+.actions,.filmLinks{gap:.4em}.shelf .actions{justify-content:flex-end;flex-shrink:0}.open,.schoolOnly{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:.68em;font-size:.82rem;line-height:1.4;font-weight:650;padding:.47em .86em;text-decoration:none;white-space:nowrap}.open{background:#e7f0ff;color:#123f98;border:1px solid #c2d7f4}.open:hover,.open:hover:enabled{background:#174bb6;color:white}.schoolOnly{color:#536c84;font-weight:550}.teach .actions{margin-bottom:.88em}.teach .open:first-child,.filmLinks .open:first-child{background:#174bb6;color:white;border-color:#174bb6}.teach .open:first-child:hover,.filmLinks .open:first-child:hover{background:#0d368f}.localBar{margin-top:.5rem;gap:1em;justify-content:flex-end;font-size:.8rem}
+.cinema{display:grid;align-items:stretch;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);gap:3.3%;margin-top:.74em}.screen{min-width:0}
+#film{display:block;max-height:42vh;width:100%;aspect-ratio:16/9;object-fit:contain;background:#0b1d31;border-radius:var(--r);overflow:hidden}#before{font-size:.91em;color:#395570;line-height:1.46;margin:.12em 0 .56em;text-wrap:pretty}.movieTitle{font-size:1.08em;font-weight:715;line-height:1.25;margin:.56em 0 .2em}.filmLinks{gap:.38em}.filmLinks .open{font-size:.79rem;padding:.42em .69em}
+.chooser{display:grid;grid-template-rows:auto 1fr;min-width:0;min-height:0}.genre{display:grid;grid-template-columns:repeat(4,1fr);gap:.28em;padding-bottom:.55em;border-bottom:1px solid var(--rule)}.genre button{font-size:.88em;color:#385778;border-radius:10px}.genre button[aria-pressed=true]{background:var(--ink);color:#fff}
+#filmList{height:0;min-height:100%;overflow-y:auto;overscroll-behavior:auto;padding:5px .34em 5px 0;scrollbar-color:#9eb7d5 transparent;scrollbar-width:thin}
+#filmList button{display:flex;width:100%;text-align:left;justify-content:flex-start;font-size:.93em;gap:.7em;padding:.6em .5em;border-bottom:1px solid #d8e3ef;border-radius:.42em;min-height:3.2em}#filmList button:focus-visible{outline-offset:-3px}#filmList button:hover{background:#e9f1ff}
+#filmList button[aria-pressed=true]{color:#0c368c;background:#daebff}#filmList .vidKey{font-size:.85em;letter-spacing:.04em;color:#547391;font-weight:680;min-width:1.5em;text-align:center}#filmList small{margin-left:auto;color:#486584;font-size:.8em;white-space:nowrap;font-variant-numeric:tabular-nums}#filmList .icon{color:var(--blue);margin-left:auto;width:1.1em}
+#computer .teach p{font-size:.91em;margin-bottom:.66em}#computer .teach h3{font-size:1.09em}#computer .teach p:last-child{margin:0}
+@media(min-width:761px) and (max-aspect-ratio:13/10){#film{max-height:unset}.frameCol{font-size:.93rem}.wideOnly{display:none}.cinema{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.art>svg{max-height:none}}
+@media(min-width:761px) and (max-width:1050px){.shelves{grid-template-columns:24% 1fr;gap:2.4%}.shelfBody{padding:.78em .85em .25em}.shelfTabs button{font-size:.93rem}.shelf li{flex-wrap:wrap}.frameGrid{gap:.8em}.legend{font-size:.82em}.frRow{padding-inline:.77em}.dateFacts{gap:1.05em}.homeLinks button{font-size:.85em}.shortcuts{gap:.6em}.open{font-size:.76rem;padding:.48em .62em}.genre button{font-size:.82em}nav button{font-size:.82em}.eg{margin-inline:.78em}.filmLinks .open{font-size:.76rem}.legend span:first-child{min-width:30%}}
+@media(max-width:760px){
+.top{gap:.4em;padding:.55em 0}.shortcuts,#keyTip,.wideOnly{display:none}.brand{font-size:.96rem}.top #full{margin-left:auto;display:inline-flex;min-height:38px;width:38px}.bottom{border-top:0;padding:.44rem 0 .56rem;border-bottom:1px solid #d2e0ed;margin-bottom:.5rem}.bottom nav{display:flex;flex-wrap:wrap;gap:.22rem;justify-content:space-between}.bottom nav button{flex:1 0 22%;font-size:clamp(14px,4vw,17px);padding:.36em .08em;min-height:42px;line-height:1.2}.bottom nav button:nth-child(n+5){flex-basis:29%}
+main{padding-block:.35rem 1.2rem}.dateFacts{gap:.85em;justify-content:flex-start;margin:1.05em 0}.dateFacts>div{min-width:44%}.dateFacts strong{font-size:1.06em}.dateFacts span{font-size:.82em}.openingText{font-size:1rem}
+.homeLinks{gap:.42em}.homeLinks button{font-size:clamp(14px,3.9vw,17px);padding:.65em .62em;flex:auto}.art>svg{max-height:260px}.talkExample{font-size:.9rem;margin-bottom:.25em}.capline{align-items:baseline;gap:0 .64em}.capline .textLink{font-size:.85em}.capline .hint{font-size:.8em}
+.frameGrid,.shelves,.cinema{grid-template-columns:minmax(0,1fr);gap:.78em}.frameCol h3{font-size:1.2em}.frRow{padding:.72em .84em .15em}.eg{margin-inline:.9em}.legend{font-size:.82em}.legend span{gap:.18em}.legend b{font-size:1em}.legend span:before{width:.47em;height:.47em}.source{font-size:.82rem}.smallOnly{display:block}
+.shelfTabs{grid-template-columns:1fr 1fr;gap:.27em}.shelfTabs button{padding:.56em .72em;font-size:.92rem;border-radius:10px;gap:.47em;background:#eaf1fa;justify-content:center}.shelfTabs .chevron{display:none}.shelfBody{padding:.9em .9em .26em}.shelf h3{font-size:1.13em}.shelf li{display:grid;gap:.52em;padding:.76em 0}.shelf .actions{justify-content:flex-start;gap:.4em}.open,.schoolOnly{font-size:.85rem;padding:.52em .8em}.schoolOnly{padding:0;min-height:0}.shelf li p{font-size:.86em}
+#film{max-height:none}.chooser{height:auto}.genre{padding-bottom:.3em}#filmList{height:18rem;min-height:0}.filmLinks{gap:.4em}.filmLinks .open{flex:1 0 44%;font-size:.85rem}.localBar{justify-content:flex-start;gap:.65em}#computer .teach p{font-size:1rem}.movieTitle{margin-top:.62em}.cinema{margin-top:.36em}.screen,.chooser{min-width:0}}
+@media(max-width:365px){.top .brand{font-size:.83em}.top #full{width:33px;min-height:33px}.shelfTabs button{font-size:.83em}.homeLinks button{padding:.56em .42em;font-size:.76em}.dateFacts{gap:.66em}.dateFacts span{font-size:.76em}.legend{font-size:.78em}.legend span::before{display:none}.open{font-size:.8em}.frRow{padding-inline:.68em}}
+
+@media(min-width:941px) and (max-height:830px){
+ main{padding-block:.5rem}.bottom{padding-block:.38rem .52rem}.top{padding-block:.42rem}
+ .shelf li{padding:.4em 0}.shelfBody{padding:.72em 1.1em .24em}.localBar{margin-top:.3em;font-size:.76em}
+ #materials h2{margin-bottom:.42em}#materials .short{margin-bottom:.5em}
+ .frRow{padding-top:.55em}.eg{margin-block:.48em .69em}.source{margin-top:.58rem}
+ #film{max-height:40vh}#before{margin-bottom:.42em}.movieTitle{margin-top:.43em}
+}
+@media(min-width:761px) and (max-height:620px){:root{--text:17px}main{padding-block:.4em}.shelf li{padding:.24em 0}.shelfBody{padding-top:.45em}.shelf .actions .open,.filmLinks .open{min-height:39px}.brand{font-size:1em}.top,.bottom{padding-block:.26em}.filmLinks{margin-bottom:.2em}}
+
 </style>
-</head>
-<body>
+</head><body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
 <symbol id="i-watch" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
@@ -169,10 +216,10 @@ h1{font-size:clamp(28px,8.5vw,46px);margin:.28em 0 .37em}h2{font-size:clamp(26px
 <symbol id="i-ice" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5Zm0 0v10l10 5 10-5V7M12 12v10" fill="#b9f4ef"/></symbol>
 <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="7" width="12" height="14" rx="2"/><path d="M5 17V5a2 2 0 0 1 2-2h9"/></symbol>
 <symbol id="i-screen" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></symbol>
-</defs></svg>
+<symbol id="i-read" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 8h6m-6 4h4"/></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M2 11 12 2l10 9M5 9v12h14V9M10 21v-7h4v7"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="M9 6.8v10.4l9-5.2Z"/></symbol></defs></svg>
 <header class="top wrap">
-<div class="brand"><svg viewBox="0 0 50 42" aria-hidden="true"><path d="M3 6c8-2 16 0 22 5v28C18 33 10 32 3 34Z" fill="#154bbd"/><path d="M25 11Q34 3 47 5V34Q34 32 25 39Z" fill="#82dcd4"/><path d="M24 11V39" stroke="#fff" stroke-width="2"/><circle cx="33" cy="12" r="8" fill="#ffd35f" stroke="#102e59" stroke-width="3"/><path d="m39 18 7 7" stroke="#102e59" stroke-width="4" stroke-linecap="round"/></svg>小四 TIMSS 教師共備會</div>
-<div class="meettime"><svg class="icon" aria-hidden="true"><use href="#i-watch"/></svg><span>Teams　澳門</span>15:20–16:00</div>
+<div class="brand"><svg viewBox="0 0 50 42" aria-hidden="true"><path d="M3 6c8-2 16 0 22 5v28C18 33 10 32 3 34Z" fill="#154bbd"/><path d="M25 11Q34 3 47 5V34Q34 32 25 39Z" fill="#82dcd4"/><path d="M24 11V39" stroke="#fff" stroke-width="2"/><circle cx="33" cy="12" r="8" fill="#ffd35f" stroke="#102e59" stroke-width="3"/><path d="m39 18 7 7" stroke="#102e59" stroke-width="4" stroke-linecap="round"/></svg>小四 TIMSS 2027 工作會議</div>
+<div class="shortcuts"><button data-jump="materials"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>教材</button><button data-jump="films"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>影片</button></div>
 <button id="full" title="全螢幕" aria-label="全螢幕"><svg class="icon" aria-hidden="true"><use href="#i-full"/></svg><span>全螢幕</span></button>
 </header>
 <main class="wrap" id="main">
@@ -180,15 +227,12 @@ h1{font-size:clamp(28px,8.5vw,46px);margin:.28em 0 .37em}h2{font-size:clamp(26px
 <section id="discussion" class="split" aria-labelledby="opening">
 <div>
 <h1 id="opening">暫時發現到咩問題，<br>想教材點樣配合？</h1>
-<div class="openTopics">
-<div><h3>課堂上見到咩情況？</h3>
-<p>學生係讀唔明題目、唔明個概念，定係識答但講唔出原因？</p></div>
-<div><h3>下一堂最想有咩幫手？</h3>
-<p>短文淺少少、加幅圖、畀一句提示，或者一頁示範教案，邊樣最啱用？</p></div>
-</div>
+<p class="openingText">學生係讀唔明題目，定係揀啱答案，<br class="wideOnly">但講唔出原因？有例子就一齊傾吓。</p>
+<div class="dateFacts"><div><strong>1 月 21 日</strong><span>TIMSS 說明會</span></div><div><strong>4 至 6 月</strong><span>TIMSS 正式評估</span></div></div>
+<div class="homeLinks"><button class="primary" data-jump="materials">打開教材與平台 <svg class="icon"><use href="#i-next"/></svg></button><button class="outline" data-jump="films"><svg class="icon"><use href="#i-play"/></svg>28 條科普影片</button></div>
 </div>
 <figure class="art">
-<figcaption><small>試想學生這樣說</small><blockquote>「乙杯的糖先溶完，<br>所以乙杯一定比較濃。」</blockquote></figcaption>
+<figcaption><small>第 12 篇　／　如果學生咁講……</small><blockquote>「乙杯的糖先溶完，<br>所以乙杯一定比較濃。」</blockquote></figcaption>
 <svg viewBox="0 0 540 295" role="img" aria-label="兩杯同樣多的水，甲杯放大糖粒，用了 92 秒，乙杯放小糖粒，用了 46 秒。">
 <defs>
 <linearGradient id="water" x2="0" y2="1"><stop stop-color="#81eee1"/><stop offset="1" stop-color="#40c5dc"/></linearGradient>
@@ -218,10 +262,60 @@ h1{font-size:clamp(28px,8.5vw,46px);margin:.28em 0 .37em}h2{font-size:clamp(26px
 <g font-family="Avenir Next,PingFang TC,Microsoft JhengHei,sans-serif" font-size="25" text-anchor="middle" fill="#fff" font-weight="650"><text x="155" y="267">甲　92 秒</text><text x="383" y="267">乙　46 秒</text></g>
 <path d="M363 277q42-6 74-1" fill="none" stroke="#ffd35f" stroke-width="4" stroke-linecap="round"/>
 </svg>
-</figure>
+<button class="talkExample" data-jump="learn">一齊睇吓佢用咗咩證據 <svg class="icon"><use href="#i-next"/></svg></button></figure>
+</section>
+<section id="framework" hidden aria-labelledby="frameTitle">
+<div class="capline"><p class="hint">TIMSS 2027 Assessment Frameworks　／　小四</p><a class="textLink" id="frameworkPdf" target="_blank" rel="noopener noreferrer" href="https://timss2027.org/frameworks/downloads/T27_Assessment-Frameworks.pdf#page=8">框架原文 PDF ↗</a></div>
+<h2 id="frameTitle">數學同科學，考咩、點樣考？</h2>
+<div class="frameGrid">
+<article class="frameCol ">
+<h3>數學 <span>應用與推理合計 <b>60%</b></span></h3>
+<div class="frRow"><h4>內容範疇</h4><div class="meter" aria-hidden="true"><i style="width:50%"></i><i style="width:30%"></i><i style="width:20%"></i></div><div class="legend"><span>數 <b>50%</b></span><span>量度與幾何 <b>30%</b></span><span>數據 <b>20%</b></span></div></div><div class="frRow"><h4>認知範疇</h4><div class="meter" aria-hidden="true"><i style="width:40%"></i><i style="width:40%"></i><i style="width:20%"></i></div><div class="legend"><span>知識 <b>40%</b></span><span>應用 <b>40%</b></span><span>推理 <b>20%</b></span></div></div>
+<p class="eg"><strong>課堂可以問</strong>37 人坐車，每車坐 8 人。點解 4 架車唔夠？</p></article><article class="frameCol sci">
+<h3>科學 <span>應用與推理合計 <b>65%</b></span></h3>
+<div class="frRow"><h4>內容範疇</h4><div class="meter" aria-hidden="true"><i style="width:45%"></i><i style="width:35%"></i><i style="width:20%"></i></div><div class="legend"><span>生命科學 <b>45%</b></span><span>物質科學 <b>35%</b></span><span>地球科學 <b>20%</b></span></div></div><div class="frRow"><h4>認知範疇</h4><div class="meter" aria-hidden="true"><i style="width:35%"></i><i style="width:40%"></i><i style="width:25%"></i></div><div class="legend"><span>知識 <b>35%</b></span><span>應用 <b>40%</b></span><span>推理 <b>25%</b></span></div></div>
+<p class="eg"><strong>課堂可以問</strong>點揀兩杯糖水，先可以公平比較糖粒大小嘅影響？</p></article>
+</div>
+<p class="short source">百分比按評估分值計算。內容同認知係兩個角度，同一題可以同時考「數」同「推理」。<br class="smallOnly">資料見 IEA 框架表 1.1、1.2、2.1、2.2。</p>
+</section>
+<section id="materials" hidden aria-labelledby="libTitle">
+<p class="hint">校本學生版　／　紙本與配套 HTML</p>
+<h2 id="libTitle">準備咗咩教材？</h2>
+<div class="shelves">
+<div class="shelfTabs" role="group" aria-label="教材類別">
+<button aria-pressed="true"><svg class="icon"><use href="#i-book"/></svg>課堂練習<svg class="icon chevron"><use href="#i-next"/></svg></button><button aria-pressed="false"><svg class="icon"><use href="#i-read"/></svg>科學閱讀<svg class="icon chevron"><use href="#i-next"/></svg></button><button aria-pressed="false"><svg class="icon"><use href="#i-house"/></svg>在家練習<svg class="icon chevron"><use href="#i-next"/></svg></button><button aria-pressed="false"><svg class="icon"><use href="#i-screen"/></svg>學習平台<svg class="icon chevron"><use href="#i-next"/></svg></button>
+</div>
+<div class="shelfBody">
+<article class="shelf" ><h3>數學、科學各 14 個單元</h3><p class="short">備課時用 HTML 看題，列印或派發用學生版 PDF。</p><ul>
+<li><div><strong>數學補充練習</strong><p>位值、計算、量度與讀圖</p></div><div class="actions"><a class="open" target="_blank" rel="noopener noreferrer" data-file="resources/math.html">開 HTML</a><a class="open" target="_blank" rel="noopener noreferrer" data-file="resources/math.pdf">學生 PDF</a></div></li><li><div><strong>科學補充練習</strong><p>生命、物質與地球科學</p></div><div class="actions"><a class="open" target="_blank" rel="noopener noreferrer" data-file="resources/science.html">開 HTML</a><a class="open" target="_blank" rel="noopener noreferrer" data-file="resources/science.pdf">學生 PDF</a></div></li><li><div><strong>11 至 12 月合訂本</strong><p>由周界與面積到食物鏈、溶解</p></div><div class="actions"><a class="open" target="_blank" rel="noopener noreferrer" data-file="resources/winter.pdf">學生 PDF</a></div></li><li><div><strong>四月綜合鞏固</strong><p>兩回綜合練習，附錯題訂正</p></div><div class="actions"><a class="open" target="_blank" rel="noopener noreferrer" data-file="resources/review.html">開 HTML</a><a class="open" target="_blank" rel="noopener noreferrer" data-file="resources/review.pdf">學生 PDF</a></div></li></ul></article><article class="shelf" hidden><h3>28 篇原文，每篇配一條片同一篇補讀</h3><p class="short">先睇一段片，再請學生指出文中邊一句、表中邊一欄支持佢嘅講法。</p><ul>
+<li><div><strong>小四科學閱讀</strong><p>28 篇原文、28 篇補讀和練習</p></div><div class="actions"><a class="open" target="_blank" rel="noopener noreferrer" data-file="resources/reading.html#01">閱讀 HTML</a><a class="open" target="_blank" rel="noopener noreferrer" data-file="resources/reading.pdf">合訂 PDF</a></div></li><li><div><strong>配套科普影片</strong><p>可按主題選片，直接開同篇原文</p></div><div class="actions"><button class="open" data-jump="films">揀片播放</button></div></li><li><div><strong>課堂探究</strong><p>設計公平測試、記錄結果和食物鏈</p></div><div class="actions"><a class="open" target="_blank" rel="noopener noreferrer" data-file="resources/inquiry.pdf">工作紙 PDF</a></div></li><li><div><strong>另試一題</strong><p>獨立短讀 8 篇，隔天再問 28 題</p></div><div class="actions"><a class="open" target="_blank" rel="noopener noreferrer" data-file="resources/short-reads.pdf">短讀 PDF</a><a class="open" target="_blank" rel="noopener noreferrer" data-file="resources/tomorrow.pdf">再問 PDF</a></div></li></ul></article><article class="shelf" hidden><h3>《我是科學家》</h3><p class="short">上冊連接課堂內容，聖誕篇加插家中實驗。回校後，可用同一套題做紙本或電腦練習。</p><ul>
+<li><div><strong>上冊</strong><p>第 1 至 7 單元，數學與科學在家練</p></div><div class="actions"><a class="open" target="_blank" rel="noopener noreferrer" data-file="resources/science-book.pdf">學生 PDF</a></div></li><li><div><strong>聖誕假期特別篇</strong><p>攪拌會令砂糖溶得較快嗎？</p></div><div class="actions"><a class="open" target="_blank" rel="noopener noreferrer" data-file="resources/christmas.pdf">學生 PDF</a><a class="open" target="_blank" rel="noopener noreferrer" data-file="resources/experiment.pdf">六步圖解</a></div></li><li><div><strong>回校小挑戰</strong><p>數學、科學各 16 題，可先試 12 題</p></div><div class="actions"><a class="open" target="_blank" rel="noopener noreferrer" data-file="resources/home.html">作答 HTML</a><a class="open" target="_blank" rel="noopener noreferrer" data-file="resources/challenge.pdf">學生 PDF</a></div></li><li><div><strong>一星期後再試</strong><p>換個情境，睇吓學生仲識唔識用</p></div><div class="actions"><a class="open" target="_blank" rel="noopener noreferrer" data-file="resources/retry.pdf">單頁 PDF</a></div></li></ul></article><article class="shelf" hidden><h3>科普潛能練習</h3><p class="short">電腦堂先熟習點選、拖放同檢查答案。操作練習不計學科分，紙本前測另行安排。</p><ul>
+<li><div><strong>操作練習</strong><p>免登入，每輪 6 題，重練可換組</p></div><div class="actions"><a class="open" target="_blank" rel="noopener noreferrer" data-file="resources/practice.html">開操作練習</a></div></li><li><div><strong>返回改答與交卷</strong><p>會議示範兩題，答案只保留在本頁</p></div><div class="actions"><button class="open" data-jump="computer">試一次</button></div></li><li><div><strong>校內正式練習</strong><p>由學校本機入口登入，沿用原有程序</p></div><div class="actions"><a hidden data-local="quiz" class="open" target="_blank" rel="noopener noreferrer">本機入口</a><span class="schoolOnly">限校內本機</span></div></li><li><div><strong>搶答拔河</strong><p>班上分隊討論用的電子白板活動</p></div><div class="actions"><a class="open" rel="noopener noreferrer" target="_blank" href="https://jinnamcyber.github.io/qiangda-bahe/">開白板 ↗</a></div></li></ul></article>
+</div></div>
+<div class="localBar" hidden>校內原檔　<a data-local="choose">選篇</a><a data-local="read">課堂領讀</a><a data-local="lab">互動課堂</a><a data-local="quiz">科普潛能練習</a></div>
+</section>
+<section id="films" hidden aria-labelledby="filmsTitle">
+<p class="hint">小四科學閱讀　／　28 條科普影片</p>
+<div class="capline"><h2 id="filmsTitle">揀一條片，一齊睇。</h2><button class="textLink" data-jump="learn">試教第 12 篇 <svg class="icon"><use href="#i-next"/></svg></button></div>
+<div class="cinema">
+<div class="screen">
+<video id="film" controls playsinline preload="metadata" aria-label="科普影片"></video>
+<p class="movieTitle" id="filmTitle"></p><p id="before"></p>
+<div class="filmLinks">
+<a class="open" id="original" target="_blank" rel="noopener noreferrer">原文 HTML</a>
+<a class="open" id="supplement" target="_blank" rel="noopener noreferrer">補讀 HTML</a>
+<a class="open" id="paper" target="_blank" rel="noopener noreferrer">學生 PDF</a>
+<a class="open" id="direct" target="_blank" rel="noopener noreferrer">原片 ↗</a>
+</div>
+</div>
+<div class="chooser">
+<div class="genre" role="group" aria-label="按科學範疇揀影片"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="B">生命</button><button data-filter="P">物質</button><button data-filter="E">地球</button></div>
+<div id="filmList" aria-label="選片清單"></div>
+</div>
+</div>
 </section>
 <section id="learn" hidden aria-labelledby="readTitle">
-<p class="hint"><time>15:32–15:44</time>　常識閱讀</p>
+<div class="capline"><p class="hint">常識閱讀　／　第 12 篇</p><div class="miniLinks"><button class="textLink" data-clip="12">睇影片</button><a class="textLink" data-file="resources/reading.html#12" target="_blank" rel="noopener noreferrer">開原文 ↗</a></div></div>
 <h2 class="title" id="readTitle">乙杯的糖溶得較快，<span class="chunk">糖水就較濃嗎？</span></h2>
 <div class="learnGrid">
 <article class="panel reading">
@@ -239,35 +333,36 @@ h1{font-size:clamp(28px,8.5vw,46px);margin:.28em 0 .37em}h2{font-size:clamp(26px
 </div>
 </section>
 <section id="computer" hidden aria-labelledby="demoTitle">
-<p class="hint"><time>15:44–15:55</time>　電腦堂</p>
-<h2 class="title" id="demoTitle">電腦堂留幾分鐘，<span class="chunk">讓學生自己試一輪？</span></h2>
+<p class="hint">科普潛能練習　／　電腦堂</p>
+<h2 class="title" id="demoTitle">電腦堂，先試一輪操作</h2>
 <div class="split">
 <div id="demoBox">
 <p class="smallTitle"><svg class="icon" aria-hidden="true"><use href="#i-screen"/></svg>會議示範　免登入、不收卷、不計分</p>
 <div id="simulation" aria-live="polite"></div>
 </div>
 <div class="teach">
-<h3>上堂用「開始操作練習」</h3>
-<p>每輪 6 題，數學和常識科學各 3 題。先試單選、多選、排序、拖放配對、拖放填格和下拉選單。按<b>「再練一次」</b>換組，共 36 題。每次重開都由第一組開始。</p>
-<h3>定期練習，留意學生卡在哪一步</h3>
-<p>是找不到按鈕、拖不進去，還是會操作但不明白題意？這一輪不計學科分，與紙本前測分開。</p>
-<p class="demoNote"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>校內「正式練習」才需要學號，並提供返回改答、儲存和交卷。今天用這兩題示範，不會寫入成績。</span></p>
+<h3>電腦老師帶學生試六種操作</h3>
+<p>單選、多選、排序、拖放配對、拖放填格、下拉選單。每輪數學同科學各 3 題，按「再練一次」換組，共 36 題。</p>
+<div class="actions"><a class="open" data-file="resources/practice.html" target="_blank" rel="noopener noreferrer">開始操作練習 ↗</a><a class="open" data-local="quiz" hidden>校內平台 ↗</a></div>
+<h3>邊一步最容易卡住？</h3>
+<p>留意學生識唔識改選、移走同重放。操作練習唔計學科分，紙本前測另外做。</p>
+<p class="demoNote"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>返回改答、保留答案同確認交卷用兩題示範。校內正式練習須從本機登入，會議頁不會收卷。</span></p>
 </div>
 </div>
 </section>
 <section id="commit" hidden aria-labelledby="commitTitle">
-<p class="hint"><time>15:55–16:00</time>　試行與跟進</p>
-<h2 id="commitTitle">下一堂試甚麼？何時一起看結果？</h2>
+<p class="hint">試行與跟進</p>
+<h2 id="commitTitle">下一堂想試咩？幾時再傾？</h2>
 <div id="editing">
 <div id="fields">
-<label>常識閱讀　由誰、哪班、何時試？<input autocomplete="off" maxlength="60" placeholder="哪一班先試第 12 篇？"></label>
+<label>常識閱讀想點試？<input autocomplete="off" maxlength="60" placeholder="哪一班先試第 12 篇？"></label>
 <label>閱讀做法與支援<input autocomplete="off" maxlength="60" placeholder="先答、圈證據、再答。需要句式提示嗎？"></label>
-<label>電腦堂　由誰、哪班、何時試？<input autocomplete="off" maxlength="60" placeholder="哪一節試一輪？之後多久一次？"></label>
+<label>電腦堂點安排？<input autocomplete="off" maxlength="60" placeholder="哪一節試一輪？之後多久一次？"></label>
 <label>想觀察的操作<input autocomplete="off" maxlength="60" placeholder="能否把卡拖入空格，再移走重放？"></label>
-<label>誰負責補材料？何時交？<input autocomplete="off" maxlength="60" placeholder="改難度、加句式或備一頁教案，先選一件"></label>
-<label>下次交流日期及主持人<input autocomplete="off" maxlength="60" placeholder="約定回看時間及負責人"></label>
+<label>教材仲需要配合啲咩？<input autocomplete="off" maxlength="60" placeholder="改難度、加句式或備一頁教案，先選一件"></label>
+<label>幾時再睇試行結果？<input autocomplete="off" maxlength="60" placeholder="約個時間，講吓邊樣有幫助"></label>
 </div>
-<div class="line"><p class="short">下次帶一兩份匿名的前後答案，看看學生有沒有引用證據。電腦老師另帶一個操作例子。請勿輸入學生資料，關頁或重新整理前請複製約定。</p><button class="primary" id="recap">整理約定</button></div>
+<div class="line"><p class="short">下次可以講吓學生有冇用到證據，或者分享一個操作例子。請勿輸入學生資料，關頁前記得複製。</p><button class="primary" id="recap">整理約定</button></div>
 </div>
 <div id="report" hidden>
 <textarea id="summary" readonly aria-label="試行約定文字" rows="8" spellcheck="false"></textarea>
@@ -278,13 +373,8 @@ h1{font-size:clamp(28px,8.5vw,46px);margin:.28em 0 .37em}h2{font-size:clamp(26px
 </div>
 </main>
 <footer class="bottom wrap">
-<nav aria-label="會議流程">
-<button aria-current="step"><time>15:20</time>課堂需要</button>
-<button><time>15:32</time>常識閱讀</button>
-<button><time>15:44</time>電腦堂</button>
-<button><time>15:55</time>試行跟進</button>
-</nav>
-<div class="arrows"><span id="keyTip">左右鍵換節</span>
+<nav aria-label="會議主題"><button>會議</button><button>評估框架</button><button>教材總覽</button><button>科普影片</button><button>閱讀示範</button><button>平台操作</button><button>試行跟進</button></nav>
+<div class="arrows"><span id="keyTip">← → 換頁</span>
 <button id="prev" aria-label="上一節" title="上一節"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
 <button id="next" aria-label="下一節" title="下一節"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button></div>
 </footer>
@@ -295,22 +385,115 @@ const icon=name=>'<svg class="icon" aria-hidden="true"><use href="#i-'+name+'"/>
 const press=(selector,n)=>all(selector).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
 let page=0;
 const sections=all('main section'), agenda=all('nav button'),titles=agenda.map(b=>b.lastChild.textContent);
+const clips=[{"k":"01","original":"石頭伸出了小手？","domain":"B","title":"誰在生長？","before":"只看到「變大」，能判斷有沒有生命嗎？","more":"一個會動的氣泡","secs":15,"caps":["兩個小氣泡碰在一起，合成了大氣泡。","黑影經過，小魚很快就轉身游開。","過了幾星期，水草還長出了新的葉子。"],"frames":[107,95,95],"fps":20},{"k":"02","original":"海豚應坐哪一桌？","domain":"B","title":"會游泳就是魚嗎？","before":"海豚和金魚都會游泳。用甚麼特徵可以分開牠們？","more":"誰的名牌放錯了？","secs":15,"caps":["金魚游過來了，牠用鰓呼吸。","海豚也有鰭，卻要浮上水面，用肺呼吸。","海豚媽媽用乳汁餵幼兒。牠們是哺乳類。"],"frames":[104,95,107],"fps":20},{"k":"03","original":"接力棒傳了甚麼？","domain":"B","title":"換一換午餐","before":"把麵包換成飯，食物類別會增加嗎？","more":"午餐盒還缺甚麼？","secs":15,"caps":["打開午餐盒，裏面有麵包和雞蛋。","把麵包換成米飯，這兩種都屬於穀物。","再加蔬菜和水果，食物的種類就更豐富了。"],"frames":[95,95,100],"fps":20},{"k":"04","original":"燈下的生菜","domain":"B","title":"只改照光時間","before":"甲、乙、丙三組中，哪兩組可以公平地比較照光時間？","more":"只改一樣，可以嗎？","secs":16,"caps":["三組菜苗，開始時每株都有四片葉。","甲和乙，照光時間和水量都不同。","甲和丙用水一樣多，只有照光時間不同。"],"frames":[102,97,114],"fps":20},{"k":"05","original":"有尾巴的幼蛙","domain":"B","title":"尾巴到哪裏去了？","before":"有四條腿又有尾巴，會是哪一個階段？","more":"兩條繞回起點的線","secs":17,"caps":["卵裏孵出蝌蚪。牠擺動尾巴游泳。","先長後腿，再長前腿。幼蛙還有短尾巴。","尾巴慢慢消失。成蛙產的卵，屬於下一代。"],"frames":[95,123,125],"fps":20},{"k":"06","original":"沙上兩行腳印","domain":"B","title":"沙地裏的水庫","before":"不能走進陰影的植物，怎樣減少失水？","more":"沙地上有一座小水庫","secs":17,"caps":["雨落到沙地上，仙人掌的根吸收水分。","肥厚的莖可以儲水，表面的蠟質減少失水。","太陽升高了，蜥蜴躲進石縫裏避開烈日。"],"frames":[120,107,107],"fps":20},{"k":"07","original":"老鷹也靠草嗎？","domain":"B","title":"冰下的食物鏈","before":"小魚和海豹的食物，追溯下去會找到誰？","more":"北極的魚靠甚麼？","secs":16,"caps":["陽光穿過薄冰，冰底的藻類能製造食物。","浮游動物吃冰藻，小魚又吃浮游動物。","海豹捕食魚。順着箭頭，追蹤能量的去向。"],"frames":[98,95,126],"fps":20},{"k":"08","original":"池邊的兩位獵手","domain":"B","title":"葉片上的訪客","before":"看到甲蟲和缺口，就能知道剛才發生了甚麼嗎？","more":"兩隻甲蟲在搶食嗎？","secs":16,"caps":["鏡頭靠近。葉上有兩隻甲蟲和一個缺口。","兩隻甲蟲爬近了。我們能說牠們在搶食嗎？","再看一遍。畫面只記下牠們的位置和移動。"],"frames":[104,120,104],"fps":20},{"k":"09","original":"哪一樣是媽媽傳給牠的？","domain":"B","title":"花粉的旅程","before":"南瓜的種子怎樣形成？葉上的破洞會傳給下一代嗎？","more":"花也有爸爸媽媽嗎？","secs":16,"caps":["蜜蜂從一朵南瓜花，帶走一些花粉。","花粉落在另一朵花的柱頭上，完成授粉。","受精後，子房長成果實，裏面有了種子。"],"frames":[98,101,111],"fps":20},{"k":"10","original":"淺水裏的長嘴訪客","domain":"B","title":"水草和水鳥","before":"水草變少的那一年，看到的水鳥有甚麼變化？","more":"河水變濁以後","secs":16,"caps":["第一年，有水草的方格有十五個。","第二年只剩六格，看到的水鳥也少了。","第三年兩項數字都回升。這就能確定原因嗎？"],"frames":[98,95,123],"fps":20},{"k":"11","original":"冰杯外的小水珠","domain":"P","title":"水會配合杯子嗎？","before":"把冰和水分別移到寬杯，形狀和體積會怎樣變？","more":"一滴水的四次變身","secs":15,"caps":["換一個寬杯，冰塊的形狀大致不變。","水會攤得較寬，水面較低，體積卻一樣。","水蒸氣能散開，佔滿更大的空間。"],"frames":[95,116,95],"fps":20},{"k":"12","original":"哪杯糖水先看不見糖？","domain":"P","title":"誰先看不見糖粒？","before":"同樣多的糖和水，糖粒大小會令溶解時間改變嗎？","more":"多攪兩下，會更濃嗎？","secs":17,"caps":["兩杯的水一樣多，水溫相同，都不攪拌。","同樣五克糖，一杯是大粒，一杯是小粒。","小糖粒先溶完。兩杯全溶以後，哪杯較濃？"],"frames":[111,95,124],"fps":20},{"k":"13","original":"壓扁的罐和生鏽的罐","domain":"P","title":"大塊就較重嗎？","before":"體積相同的兩塊材料，質量也相同嗎？","more":"最重的一塊一定最大嗎？","secs":16,"caps":["鋁塊和木塊一樣大，都佔十立方厘米。","放上秤，木塊五克，鋁塊卻有二十七克。","這塊鐵更小，竟有三十九克。你怎樣解釋？"],"frames":[95,101,114],"fps":20},{"k":"14","original":"山腰上的海貝","domain":"E","title":"岩層裏的線索","before":"同樣是古老的物件，哪一個更能說明原地的環境？","more":"岩石和冰裏藏着甚麼？","secs":17,"caps":["冰層向前移，裏面的古樹枝也跟着移動。","再看山腰。原來的岩層裏有多枚海貝化石。","附近還有珊瑚化石。兩種線索指向甚麼環境？"],"frames":[110,98,130],"fps":20},{"k":"15","original":"走廊盡頭的第二聲","domain":"P","title":"光走進一滴雨","before":"一束陽光在水滴裏走了哪一段路？","more":"一滴雨裏藏了甚麼？","secs":16,"caps":["一束陽光進入水滴，前進的方向改變了。","不同的色光分開，在水滴裏面反射。","離開水滴時再轉向。這是形成彩虹的線索。"],"frames":[95,95,138],"fps":20},{"k":"16","original":"兩支溫度計，兩個方向","domain":"P","title":"一次平手就算了？","before":"五分鐘後兩杯都是三十六度，可以停下來嗎？","more":"哪一件杯套較保暖？","secs":14,"caps":["同樣多的溫水，起初的溫度也一樣。","五分鐘後，兩杯都是攝氏三十六度。","重做兩次，哪一個杯套裏的水較暖？"],"frames":[95,95,95],"fps":20},{"k":"17","original":"紙燈籠少了一條路","domain":"P","title":"哪一段路不通？","before":"開關閉合後，電鈴一定會響嗎？","more":"電鈴為甚麼不響？","secs":19,"caps":["先沿着線路看一圈。開關那裏有個缺口。","閉合開關，銅線連成通路，電鈴響了。","換上乾塑膠。外表連着，電鈴卻沒有響。"],"frames":[134,139,107],"fps":20},{"k":"18","original":"高台旁的兩塊木板","domain":"P","title":"推車的兩個人","before":"兩人同時用力，靜止的小車一定會動嗎？","more":"又推又拉，車會往哪裏走？","secs":18,"caps":["在平桌上，兩個力都向右推，車向右加速。","換一個方向。向右的力較大，車仍向右走。","兩邊用力一樣大，方向相反。車會起步嗎？"],"frames":[106,133,119],"fps":20},{"k":"19","original":"雨後的小河谷","domain":"E","title":"地球的藍色外衣","before":"把地球表面分成一百份，有多少份被水覆蓋？","more":"藍色星球為何仍要節水？","secs":17,"caps":["把地球表面分成一百份，每一份一樣大。","大約七十一份有水覆蓋。這是面積的比較。","海水含鹽，冰川裏也有淡水，卻結成了冰。"],"frames":[101,113,127],"fps":20},{"k":"20","original":"一張紙可以用幾次？","domain":"E","title":"拆開一支鉛筆","before":"鉛筆的外殼和筆芯，取自同一種資源嗎？","more":"一支鉛筆用了哪些資源？","secs":14,"caps":["鉛筆外面的一層木材，來自樹木。","中間黑色的筆芯，用到石墨這種礦物。","重新種樹，可以同時補回木材和石墨嗎？"],"frames":[95,95,97],"fps":20},{"k":"21","original":"今天很冷，地球還在變暖嗎？","domain":"E","title":"七月的兩條雨柱","before":"兩地七月的平均月總雨量相差多少？","more":"同一個七月，哪裏雨多？","secs":15,"caps":["這裏記下的是三十年間，同一月份的平均值。","先比較一月，兩地的平均雨量很接近。","換成七月。哪個地方的雨柱較高？"],"frames":[102,95,95],"fps":20},{"k":"22","original":"月亮被咬了一口？","domain":"E","title":"月亮的亮面","before":"見到半個亮面，就能確定之後會變圓嗎？","more":"月亮圓了以後呢？","secs":17,"caps":["月球反射陽光。我們看見的亮面漸漸增加。","從半個亮面到滿月，月球本身沒有變大。","亮面又減少到一半。再過幾晚會怎樣？"],"frames":[117,105,115],"fps":20},{"k":"23","original":"同一刻的早安和晚安","domain":"E","title":"兩張小貼紙","before":"地球自轉半周，哪張貼紙從白天進入黑夜？","more":"地球儀上的小貼紙","secs":18,"caps":["光從左邊照來，紅紙向光，藍紙背光。","地球儀轉了半周，兩地交換了日夜。","再轉半周，紅紙重見陽光。這大約用了一天。"],"frames":[109,101,141],"fps":20},{"k":"24","original":"兩個會逃走的磁極","domain":"P","title":"磁鐵前的三個訪客","before":"怎樣把鐵片和另一塊磁鐵分開？","more":"回收箱旁的一塊磁鐵","secs":16,"caps":["把普通磁鐵靠近銅片，看不到明顯吸引。","同一塊鐵片，會被磁鐵的兩端吸引。","換上磁棒的同一端，這次先相斥，再相吸。"],"frames":[97,95,126],"fps":20},{"k":"A","original":"停下來，心還在跑？","domain":"B","title":"氧氣跟誰走？","before":"跑步時，肺和心臟怎樣一起幫助肌肉？","more":"從一口飯到一趟跑步","secs":15,"caps":["吸氣時，空氣進入肺，氧氣進入血液。","心臟跳動，推動帶着氧氣的血液流動。","血液把氧氣帶到肌肉，幫助我們活動。"],"frames":[101,108,95],"fps":20},{"k":"B","original":"豆莢裂開以後","domain":"B","title":"種皮下的第一步","before":"小根伸出來時，裂開的是種皮還是豆莢？","more":"種皮和豆莢是同一件東西嗎？","secs":16,"caps":["豆莢打開，裏面有一顆一顆的種子。","放大一顆種子。吸水後，種皮裂開了。","小根先伸出來。過些日子，嫩芽也出現了。"],"frames":[95,105,120],"fps":20},{"k":"C","original":"濾紙漏掉了鹽嗎？","domain":"P","title":"濾紙捉得住誰？","before":"沙和鹽水一起倒進濾紙，哪一種會留下來？","more":"回收桌上有五種方法","secs":15,"caps":["把沙和鹽水的混合物，倒進有濾紙的漏斗。","沙粒留在濾紙上，溶解了的鹽跟水流下去。","讓碟裏的水慢慢蒸發，最後可以看到鹽粒。"],"frames":[95,106,101],"fps":20},{"k":"D","original":"雨量計放錯了地方？","domain":"E","title":"風是從哪邊吹來？","before":"旗尾指向南方，風從哪裏來？該用哪件工具量雨？","more":"風從哪邊來？","secs":17,"caps":["俯視操場，先用指南針認清北方。","旗尾向南飄，風從北面吹來，這是北風。","下雨了。量一小時的雨量，要看哪件工具？"],"frames":[105,105,126],"fps":20}];
+const localPaths={}; /*LOCAL*/
+const localMode=Object.keys(localPaths).length>0&&location.protocol==='file:'&&decodeURIComponent(location.pathname).includes('/TIMSS行動計劃/output/html/');
+const packaged=!!document.getElementById('pack');
+const cache=new Map();
+function asset(path){
+ const [key,frag]=path.split('#'),suffix=frag?'#'+frag:'';
+ if(!packaged)return path;
+ if(!cache.has(key)){
+  const node=document.getElementById('res:'+key);
+  if(!node)throw new Error('缺少附件 '+key);
+  const src=node.textContent.trim(),chunks=[];
+  for(let k=0;k<src.length;k+=65536){
+   const raw=atob(src.substring(k,k+65536)),bytes=new Uint8Array(raw.length);for(let i=0;i<bytes.length;i++)bytes[i]=raw.charCodeAt(i);chunks.push(bytes)
+  }
+  const type=key.endsWith('.pdf')?'application/pdf':key.endsWith('.mp4')?'video/mp4':'text/html;charset=utf-8';
+  cache.set(key,URL.createObjectURL(new Blob(chunks,{type})));
+ }
+ return cache.get(key)+suffix
+}
+function bindLink(node,path){
+ node.dataset.file=path;
+ if(packaged){node.href='#';node.onclick=()=>{node.href=asset(node.dataset.file)}}
+ else{node.href=path}
+}
+all('[data-file]').forEach(a=>bindLink(a,a.dataset.file));
+if(localMode){
+ $('.localBar').hidden=false;$('.schoolOnly').hidden=true;
+ all('[data-local]').forEach(a=>{a.href='../../'+localPaths[a.dataset.local];a.target='_blank';a.rel='noopener noreferrer';a.hidden=false})
+}
+let chosen='12',filter='all',shelf=0,loaded='',lastTrack='';
+const film=$('#film'),list=$('#filmList');
+function locationCode(){
+ let dest=sections[page].id;
+ if(dest==='films')dest+='/'+chosen;
+ if(dest==='materials')dest+='/'+(shelf+1);
+ try{history.replaceState(null,'','#'+dest)}catch{}
+}
+function openShelf(n){
+ shelf=n;press('.shelfTabs button',n);
+ all('.shelf').forEach((a,i)=>a.hidden=i!==n);if(sections[page].id==='materials')locationCode()
+}
+all('.shelfTabs button').forEach((b,i)=>b.onclick=()=>openShelf(i));
+const jump=id=>{const n=sections.findIndex(s=>s.id===id);if(n!==-1)show(n)};
+all('[data-jump]').forEach(b=>b.onclick=()=>jump(b.dataset.jump));
+all('[data-clip]').forEach(b=>b.onclick=()=>{chosen=b.dataset.clip;filter='all';jump('films')});
+function paintList(){
+ all('.genre button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));
+ list.replaceChildren();
+ for(const item of clips.filter(x=>filter==='all'||x.domain===filter)){
+  const b=document.createElement('button');b.dataset.k=item.k;
+  b.innerHTML='<span class="vidKey">'+item.k+'</span><span></span><small></small>';
+  b.children[1].textContent=item.title;b.children[2].textContent=item.secs+' 秒';
+  b.title=item.original+' ／ '+item.more;b.setAttribute('aria-pressed',String(item.k===chosen));
+  b.onclick=()=>{selectClip(item.k,false);if(window.matchMedia('(max-width:760px)').matches)film.scrollIntoView({block:'nearest'})};
+  list.append(b)
+ }
+}
+function selectClip(k,center){
+ const i=clips.findIndex(x=>x.k===k);if(i<0)return;
+ const c=clips[i];chosen=k;
+ if(loaded!==k){
+  film.pause();film.replaceChildren();film.src=asset('media/'+k+'.mp4');film.setAttribute('aria-label',k+' '+c.title);film.title=c.title;
+  if(lastTrack)URL.revokeObjectURL(lastTrack);
+  const stamp=ms=>new Date(Math.round(ms)).toISOString().slice(11,23).replace('Z','');
+  let at=0;let vtt='WEBVTT\n\n';
+  for(const [j,line] of c.caps.entries()){let next=at+1000*c.frames[j]/c.fps;vtt+=stamp(at)+' --> '+stamp(next)+'\n'+line+'\n\n';at=next}
+  lastTrack=URL.createObjectURL(new Blob([vtt],{type:'text/vtt'}));const track=document.createElement('track');
+  track.kind='captions';track.srclang='zh-Hant';track.label='繁體中文';track.src=lastTrack;film.append(track);film.load();loaded=k;
+ }
+ $('#filmTitle').textContent=k+'　'+c.title;$('#before').textContent=c.before;
+ const pdf=4*i+1;
+ $('#paper').textContent='學生 PDF · '+pdf+' 頁';
+ $('#original').title=c.original;$('#supplement').title=c.more;
+ bindLink($('#original'),'resources/reading.html#'+k);bindLink($('#supplement'),'resources/reading.html#'+k+'/more');bindLink($('#paper'),'resources/reading.pdf#page='+pdf);bindLink($('#direct'),'media/'+k+'.mp4');
+ all('#filmList button').forEach(b=>{const on=b.dataset.k===k;b.setAttribute('aria-pressed',String(on));if(on&&center)list.scrollTop=b.getBoundingClientRect().top-list.getBoundingClientRect().top+list.scrollTop-list.clientHeight/2+b.offsetHeight/2});
+ locationCode()
+}
+all('.genre button').forEach(b=>b.onclick=()=>{
+ filter=b.dataset.filter;paintList();
+ if(filter!=='all'&&clips.find(x=>x.k===chosen).domain!==filter)chosen=clips.find(x=>x.domain===filter).k;
+ selectClip(chosen,true)
+});
+function initial(){
+ const [id,sub]=location.hash.slice(1).split('/');const n=sections.findIndex(s=>s.id===id);
+ if(id==='films'&&clips.some(x=>x.k===sub)){chosen=sub;filter='all'}
+ if(id==='materials'&&/^[1-4]$/.test(sub||''))openShelf(+sub-1);
+ show(n===-1?0:n);
+}
+addEventListener('hashchange',initial);
+
 function show(n){
  page=n;
+ if(sections[n].id!=='films')film.pause();
  sections.forEach((s,i)=>s.hidden=i!==n);
- agenda.forEach((b,i)=>i===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+ agenda.forEach((b,i)=>i===n?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
  $('#prev').disabled=$('#mobilePrev').disabled=(n===0);
- const back=n===3, next=back?'返回開場':titles[n+1];
+ const back=n===sections.length-1, next=back?'返回開場':titles[n+1];
  $('#next').innerHTML=icon(back?'reset':'next');$('#next').title=next;$('#next').setAttribute('aria-label',next);
  $('#mobileNext').textContent=next;$('#mobilePrev').textContent=n===0?'上一節':titles[n-1];
+ if(sections[n].id==='films'){paintList();selectClip(chosen,true)}else locationCode();
  window.scrollTo(0,0);
 }
 agenda.forEach((b,i)=>b.onclick=()=>show(i));
 $('#prev').onclick=$('#mobilePrev').onclick=()=>{if(page>0)show(page-1)};
-$('#next').onclick=$('#mobileNext').onclick=()=>show((page+1)%4);
+$('#next').onclick=$('#mobileNext').onclick=()=>show((page+1)%sections.length);
 document.addEventListener('keydown',e=>{
- if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.isComposing||e.target.matches('input,textarea,select,[contenteditable]'))return;
- if(e.key==='ArrowRight'&&page<3){e.preventDefault();show(page+1)}
+ if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.isComposing||e.target.matches('input,textarea,select,video,[contenteditable]'))return;
+ if(e.key==='ArrowRight'&&page<sections.length-1){e.preventDefault();show(page+1)}
  if(e.key==='ArrowLeft'&&page>0){e.preventDefault();show(page-1)}
 });
 const full=$('#full');
@@ -323,7 +506,7 @@ function read(n){
  step=n;press('#readSteps button',Math.min(n,2));
  all('.fact').forEach(b=>b.disabled=n!==1);
  const marked=all('.fact[aria-pressed=true]').length;
- $('#readAsk').textContent=['先聽聽大家的答案','請圈出支持答案的資料','用圈出的資料再答一次','參考答案'][n];
+ $('#readAsk').textContent=['先聽聽大家的答案','請圈出支持答案的資料','用圈出的資料再答一次','一個答法'][n];
  $('#readBody').textContent=[
  '先不給提示。糖完全溶解後，你同意「乙杯的糖水較濃」嗎？為甚麼？',
  '點一下短文或表格中的數據，再點可取消。比較濃淡要看哪兩項資料？秒數又告訴我們甚麼？',
@@ -331,7 +514,7 @@ function read(n){
  '乙杯兩次都較快，但兩杯各有 100 毫升水和 5 克糖。糖完全溶解後，兩杯一樣濃。秒數只反映溶解的快慢。'
  ][n];
  $('#readHint').textContent=['留意回答中有沒有提到數據。','已圈 '+marked+' 處','跟第一次相比，這次多了甚麼證據？','這個句式適合你班嗎？還需要甚麼提示？'][n];
- $('#advance').textContent=['開始圈證據','帶着證據再答','看參考答案',''][n];$('#advance').hidden=n===3
+ $('#advance').textContent=['開始圈證據','帶着證據再答','看一個答法',''][n];$('#advance').hidden=n===3
 }
 function resetRead(){all('.fact').forEach(b=>b.removeAttribute('aria-pressed'));read(0)}
 all('.fact').forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));read(1)});
@@ -394,7 +577,7 @@ const fields=all('#fields input'),note=$('#summary'),copyMsg=$('#copyMsg');
 function summary(showReport){
  $('#report').hidden=!showReport;$('#editing').hidden=showReport;
  if(showReport){
-  note.value=['小四 TIMSS 共備會｜試行約定',...fields.map(e=>e.parentNode.firstChild.textContent+'　'+(e.value.trim()||'待定')),'下次一起看一兩份匿名的前後答案，以及一個電腦操作例子。'].join('\n');
+  note.value=['小四 TIMSS 2027 工作會議｜試行約定',...fields.map(e=>e.parentNode.firstChild.textContent+'　'+(e.value.trim()||'待定')),'下次交流時，可談談學生如何引用證據，或分享一個操作例子。'].join('\n');
   copyMsg.textContent='內容只留在本頁，關閉前請複製或截圖。';
   note.style.height='auto';note.style.height=note.scrollHeight+6+'px';
  }
@@ -405,7 +588,7 @@ $('#copy').onclick=async()=>{
  try{await navigator.clipboard.writeText(note.value);copyMsg.textContent='已複製，請貼到你的會議紀錄。'}
  catch{note.focus();note.select();copyMsg.textContent='已選取全文。請按 ⌘C、Ctrl+C 或長按複製。'}
 };
-show(0);resetRead();sim(0);
+initial();resetRead();sim(0);
 </script>
 </body>
 </html>
